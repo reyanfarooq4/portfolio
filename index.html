@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reyan Farooq — Web Developer | Nexora Digital</title>
+<meta name="description" content="Reyan Farooq is a web developer from Srinagar, Kashmir, building websites for local businesses through Nexora Digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0b0f16; --surface:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.09); --text:#f2f5f7; --muted:#9aa7b4;
+  --accent:#2dd4bf; --accent2:#38bdf8; --accent-soft:rgba(45,212,191,.14);
+  --radius:20px; --nav-h:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--accent);color:#04211c}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ambient background */
+.bg-fx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 500px at 85% -10%,var(--accent-soft),transparent 60%),
+  radial-gradient(700px 500px at -10% 35%,rgba(56,189,248,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.bg-grid{position:fixed;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+/* scroll progress + cursor */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#cursor{position:fixed;width:26px;height:26px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:screen;display:none}
+#cursor.grow{width:56px;height:56px;background:var(--accent-soft)}
+@media(pointer:fine){#cursor{display:block}}
+
+.wrap{width:min(1180px,92%);margin:0 auto}
+section{padding:110px 0 30px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--accent)}
+h2.title{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.08;margin:16px 0 14px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(7,9,13,.62);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:.95rem;color:var(--muted);font-weight:500;transition:color .25s;position:relative}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--accent);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{border:1px solid var(--border);padding:9px 20px;border-radius:999px;color:var(--text)!important;background:var(--surface)}
+.nav-cta::after{display:none}
+.nav-cta:hover{border-color:var(--accent)}
+#burger{display:none;background:none;border:1px solid var(--border);border-radius:10px;width:44px;height:44px;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+#burger i{display:block;width:20px;height:2px;background:var(--text);transition:.3s}
+#mobileMenu{display:none;flex-direction:column;gap:4px;padding:14px 4% 20px;background:rgba(7,9,13,.96);border-bottom:1px solid var(--border)}
+#mobileMenu a{padding:12px 10px;border-radius:10px;color:var(--muted);font-weight:500}
+#mobileMenu a:hover{background:var(--surface);color:var(--text)}
+#mobileMenu.open{display:flex}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 56px) 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--surface);padding:8px 16px;border-radius:999px;font-size:.85rem;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-soft);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-family:'Syne',sans-serif;font-weight:800;line-height:.98;letter-spacing:-.02em;font-size:clamp(3rem,8.5vw,6.2rem);margin:26px 0 8px}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.hero p.sub{color:var(--muted);font-size:clamp(1.02rem,2vw,1.2rem);max-width:560px;margin:20px 0 36px}
+.hero p.sub strong{color:var(--text);font-weight:600}
+.btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .25s,box-shadow .25s,border-color .25s;will-change:transform}
+.btn-primary{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#03211d;box-shadow:0 12px 34px -10px var(--accent-soft)}
+.btn-primary:hover{box-shadow:0 18px 42px -10px var(--accent-soft)}
+.btn-ghost{border:1px solid var(--border);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--accent)}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;color:var(--muted);font-size:.92rem}
+.hero-meta b{color:var(--text);font-family:'Syne',sans-serif;font-size:1.05rem;display:block}
+
+/* hero card */
+.hero-card{position:relative;border:1px solid var(--border);border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));padding:30px;backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .35s ease}
+.hero-card::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:linear-gradient(150deg,var(--accent),transparent 45%,var(--accent2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.65;pointer-events:none}
+.avatar{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:#03211d;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:20px}
+.hero-card h3{font-family:'Syne',sans-serif;font-size:1.5rem}
+.hero-card .role{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.85rem;margin:4px 0 18px}
+.code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:rgba(0,0,0,.38);border:1px solid var(--border);border-radius:14px;padding:18px;line-height:1.8;overflow-x:auto;white-space:pre}
+.code .k{color:var(--accent2)} .code .s{color:var(--accent)} .code .c{color:#64748b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:.8rem;border:1px solid var(--border);background:var(--surface);padding:6px 13px;border-radius:999px;color:var(--muted)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.02)}
+.marquee-track{display:inline-flex;gap:0;animation:scroll 26s linear infinite}
+.marquee span{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;padding:0 26px;color:rgba(255,255,255,.75)}
+.marquee span i{color:var(--accent);font-style:normal;padding-right:52px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* accent switcher */
+.accent-row{display:flex;align-items:center;gap:12px;margin-top:34px;color:var(--muted);font-size:.88rem}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .2s}
+.swatch:hover{transform:scale(1.18)}
+.swatch.active{border-color:#fff}
+
+/* about + skills */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:18px;font-size:1.04rem}
+.about-grid p strong{color:var(--text)}
+.fact{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:20px 22px;margin-bottom:14px;display:flex;gap:16px;align-items:flex-start}
+.fact .ic{font-size:1.3rem;line-height:1.3}
+.fact b{display:block;font-family:'Syne',sans-serif}
+.fact span{color:var(--muted);font-size:.94rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:44px}
+.skill{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:26px 22px;transition:transform .3s,border-color .3s}
+.skill:hover{transform:translateY(-6px);border-color:var(--accent)}
+.skill .glyph{font-family:'JetBrains Mono',monospace;font-size:1.5rem;color:var(--accent);display:block;margin-bottom:12px}
+.skill b{font-family:'Syne',sans-serif;font-size:1.08rem;display:block}
+.skill span{color:var(--muted);font-size:.88rem}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:48px}
+.card{position:relative;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--surface);transition:border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(255,255,255,.28)}
+.card-visual{height:190px;position:relative;display:flex;align-items:flex-end;padding:24px;overflow:hidden}
+.card-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 80% 0%,rgba(255,255,255,.22),transparent 60%)}
+.card-visual .num{font-family:'Syne',sans-serif;font-weight:800;font-size:4.6rem;line-height:1;color:rgba(255,255,255,.92);text-shadow:0 10px 34px rgba(0,0,0,.35);position:relative;z-index:1}
+.card-visual .kind{position:absolute;top:20px;left:24px;z-index:1;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;color:#fff}
+.v1{background:linear-gradient(135deg,#0f766e,#164e63)} .v2{background:linear-gradient(135deg,#b45309,#7c2d12)}
+.v3{background:linear-gradient(135deg,#1d4ed8,#312e81)} .v4{background:linear-gradient(135deg,#9d174d,#581c87)}
+.v5{background:linear-gradient(135deg,#b91c1c,#7f1d1d)} .v6{background:linear-gradient(135deg,#15803d,#134e4a)}
+.card-body{padding:28px}
+.card-body h3{font-family:'Syne',sans-serif;font-size:1.42rem;margin-bottom:10px}
+.card-body p{color:var(--muted);font-size:.97rem;margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--accent);border:1px solid var(--border);background:rgba(0,0,0,.25);padding:5px 11px;border-radius:999px}
+.card-link{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.95rem;color:var(--text)}
+.card-link .arr{transition:transform .25s;color:var(--accent)}
+.card:hover .card-link .arr{transform:translate(4px,-4px)}
+
+/* timeline */
+.timeline{margin-top:48px;border-left:1px solid var(--border);padding-left:34px;display:grid;gap:38px;max-width:760px}
+.t-item{position:relative}
+.t-item::before{content:"";position:absolute;left:-41px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.t-item .when{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+.t-item h3{font-family:'Syne',sans-serif;font-size:1.35rem;margin:6px 0 4px}
+.t-item .where{color:var(--muted);font-weight:500;margin-bottom:8px}
+.t-item p{color:var(--muted);font-size:.97rem;max-width:620px}
+
+/* contact */
+.contact-box{margin-top:48px;border:1px solid var(--border);border-radius:30px;padding:clamp(36px,6vw,68px);text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--accent-soft),rgba(255,255,255,.02) 55%)}
+.contact-box h3{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4.6vw,3.1rem);font-weight:800;line-height:1.12;margin-bottom:16px}
+.contact-box p{color:var(--muted);max-width:520px;margin:0 auto 34px}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{padding:56px 0 40px;border-top:1px solid var(--border);margin-top:110px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a:hover{color:var(--accent)}
+#toTop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:rgba(11,15,22,.85);color:var(--text);cursor:pointer;font-size:1.1rem;opacity:0;pointer-events:none;transition:.3s;z-index:90;backdrop-filter:blur(8px)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{border-color:var(--accent)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+@media(max-width:920px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
+  .nav-links{display:none}
+  #burger{display:flex}
+  section{padding-top:84px}
+  .hero{padding-top:calc(var(--nav-h) + 36px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+  #cursor{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div><div class="bg-grid"></div>
+<div id="progress"></div><div id="cursor"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Reyan<span>.</span>Farooq</a>
+    <nav class="nav-links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#journey">Journey</a><a class="nav-cta" href="#contact">Let's Talk</a>
+    </nav>
+    <button id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <nav id="mobileMenu">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#journey">Journey</a><a href="#contact">Let's Talk</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge reveal in"><span class="dot"></span> Open to web development internships &amp; client work</span>
+        <h1>REYAN<br><span class="grad">FAROOQ</span><br><span class="outline">WEB DEV</span></h1>
+        <p class="sub">I build fast, beautiful websites for local businesses through my agency, <strong>Nexora Digital</strong> — from restaurants and retailers to printing services. Based in <strong>Srinagar, Jammu &amp; Kashmir</strong>.</p>
+        <div class="btns">
+          <a class="btn btn-primary magnetic" href="#projects">View My Work ↓</a>
+          <a class="btn btn-ghost magnetic" href="https://wa.me/917889767498" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>5+</b>Projects shipped</div>
+          <div><b>Nexora</b>Digital agency</div>
+          <div><b>BCA</b>Computer Science</div>
+        </div>
+        <div class="accent-row">Accent
+          <button class="swatch active" data-accent="#2dd4bf" data-accent2="#38bdf8" style="background:linear-gradient(135deg,#2dd4bf,#38bdf8)" aria-label="Teal accent"></button>
+          <button class="swatch" data-accent="#a78bfa" data-accent2="#f472b6" style="background:linear-gradient(135deg,#a78bfa,#f472b6)" aria-label="Violet accent"></button>
+          <button class="swatch" data-accent="#fbbf24" data-accent2="#fb7185" style="background:linear-gradient(135deg,#fbbf24,#fb7185)" aria-label="Amber accent"></button>
+          <button class="swatch" data-accent="#4ade80" data-accent2="#2dd4bf" style="background:linear-gradient(135deg,#4ade80,#2dd4bf)" aria-label="Green accent"></button>
+        </div>
+      </div>
+      <div class="hero-card tilt reveal in">
+        <div class="avatar">RF</div>
+        <h3>Reyan Farooq</h3>
+        <p class="role">// web developer · srinagar, kashmir</p>
+        <div class="code"><span class="c">// what I do</span>
+<span class="k">const</span> reyan = {
+  agency: <span class="s">"Nexora Digital"</span>,
+  builds: [<span class="s">"business sites"</span>,
+           <span class="s">"ordering flows"</span>,
+           <span class="s">"landing pages"</span>],
+  stack: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>,
+          <span class="s">"JavaScript"</span>, <span class="s">"Python"</span>],
+  coffee: <span class="k">true</span>
+};</div>
+        <div class="chips">
+          <span class="chip">Responsive Design</span><span class="chip">WhatsApp Integration</span>
+          <span class="chip">Vanilla JavaScript</span><span class="chip">Clean UI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- ABOUT -->
+  <section id="about"><div class="wrap">
+    <p class="eyebrow reveal">About Me</p>
+    <h2 class="title reveal">Local businesses,<br>online &amp; thriving.</h2>
+    <div class="about-grid" style="margin-top:36px">
+      <div class="reveal">
+        <p>I'm <strong>Reyan Farooq</strong> — friends call me Ryu — a web developer and BCA Computer Science student from Srinagar. Through <strong>Nexora Digital</strong>, I design and build websites for real local businesses: a Persian restaurant taking WhatsApp reservations, an electrical wholesaler with a full product catalogue, a printing shop collecting enquiries, and a meat shop with a working JavaScript ordering flow.</p>
+        <p>My focus is simple: <strong>clean design, fast pages, and features that actually help a business</strong> — click-to-call, WhatsApp ordering, maps, and layouts that look great on every phone. Alongside web work, I write Python and have built a full college automation system from scratch.</p>
+        <p>Before this, I interned in digital banking at <strong>Jammu &amp; Kashmir Bank</strong>, where I learned how real organisations run their technology — and how much good software matters to everyday people.</p>
+      </div>
+      <div class="reveal d1">
+        <div class="fact"><span class="ic">📍</span><div><b>Srinagar, J&amp;K, India</b><span>Working remotely with businesses everywhere</span></div></div>
+        <div class="fact"><span class="ic">🚀</span><div><b>Founder, Nexora Digital</b><span>Web design &amp; development for local businesses</span></div></div>
+        <div class="fact"><span class="ic">🎓</span><div><b>BCA Computer Science</b><span>Caset College of Computer Science, 2025–2028</span></div></div>
+        <div class="fact"><span class="ic">💬</span><div><b>English · Hindi · Urdu · Kashmiri</b><span>Happy to chat in any of them</span></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- SKILLS -->
+  <section id="skills"><div class="wrap">
+    <p class="eyebrow reveal">Skills</p>
+    <h2 class="title reveal">Tools of the trade.</h2>
+    <p class="lead reveal">The stack behind every project below — no bloat, just solid fundamentals done well.</p>
+    <div class="skills">
+      <div class="skill reveal"><span class="glyph">&lt;/&gt;</span><b>HTML</b><span>Semantic, accessible markup</span></div>
+      <div class="skill reveal d1"><span class="glyph">{ }</span><b>CSS</b><span>Responsive layouts &amp; animation</span></div>
+      <div class="skill reveal d2"><span class="glyph">JS</span><b>JavaScript</b><span>Interactivity, forms &amp; ordering flows</span></div>
+      <div class="skill reveal"><span class="glyph">Py</span><b>Python</b><span>CLI systems &amp; automation logic</span></div>
+      <div class="skill reveal d1"><span class="glyph">⎇</span><b>Git</b><span>Version control &amp; GitHub workflow</span></div>
+      <div class="skill reveal d2"><span class="glyph">DB</span><b>MySQL / SQL</b><span>Relational data &amp; queries</span></div>
+      <div class="skill reveal"><span class="glyph">C</span><b>C</b><span>Programming fundamentals</span></div>
+      <div class="skill reveal d1"><span class="glyph">✦</span><b>Web Development</b><span>End-to-end business websites</span></div>
+    </div>
+  </div></section>
+
+  <!-- PROJECTS -->
+  <section id="projects"><div class="wrap">
+    <p class="eyebrow reveal">Selected Work</p>
+    <h2 class="title reveal">Websites that work<br>for real businesses.</h2>
+    <p class="lead reveal">Every project below is live on GitHub — click through to see the code.</p>
+    <div class="projects" id="projectGrid"></div>
+  </div></section>
+
+  <!-- JOURNEY -->
+  <section id="journey"><div class="wrap">
+    <p class="eyebrow reveal">Journey</p>
+    <h2 class="title reveal">Experience &amp; education.</h2>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <span class="when">2025 — Present</span>
+        <h3>Founder &amp; Web Developer</h3>
+        <p class="where">Nexora Digital · Srinagar</p>
+        <p>Designing and building websites for local businesses — restaurants, retailers, wholesalers, and service shops — with WhatsApp ordering, enquiry flows, and responsive design as standard.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="when">2025 — 2026</span>
+        <h3>Digital Banking Intern</h3>
+        <p class="where">Jammu &amp; Kashmir Bank · Srinagar</p>
+        <p>Supported digital banking operations and customer onboarding, helped customers with online and mobile banking, analysed transaction data, and prepared operational reports.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="when">2025 — 2028</span>
+        <h3>BCA, Computer Science</h3>
+        <p class="where">Caset College of Computer Science</p>
+        <p>Studying computer science while shipping real client websites — programming, databases, and web technologies.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- CONTACT -->
+  <section id="contact"><div class="wrap">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="title reveal">Let's build something.</h2>
+    <div class="contact-box reveal">
+      <h3>Have a business that needs<br>a website?</h3>
+      <p>Or an internship where I can grow as a developer? Either way, my inbox is open — I usually reply fast.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary magnetic" href="mailto:reyanfarooq4@gmail.com">✉ reyanfarooq4@gmail.com</a>
+        <a class="btn btn-ghost magnetic" href="https://wa.me/917889767498" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/reyanfarooq4" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/reyan-farooq-42b0b6215" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <span>© <span id="year"></span> Reyan Farooq · Nexora Digital · Srinagar, Kashmir</span>
+  <span><a href="https://github.com/reyanfarooq4" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/reyan-farooq-42b0b6215" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:reyanfarooq4@gmail.com">Email</a></span>
+</div></footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* projects */
+const projects=[
+ {n:'01',kind:'Agency Website',v:'v1',title:'Nexora Digital',
+  desc:'My own digital agency website — services, process, and pricing sections with a dark/light theme toggle and contact form handling in vanilla JavaScript.',
+  tags:['HTML','CSS','JavaScript','Theme Toggle'],url:'https://github.com/reyanfarooq4/nexora-digital'},
+ {n:'02',kind:'Printing Services',v:'v2',title:'Lucky Enterprises',
+  desc:'Business website for a professional printing company — nine-service grid covering flex boards, banners, visiting cards and more, with WhatsApp enquiry integration.',
+  tags:['HTML','CSS','WhatsApp Enquiry','Responsive'],url:'https://github.com/reyanfarooq4/lucky-enterprises'},
+ {n:'03',kind:'Restaurant',v:'v4',title:'Little Persia',
+  desc:'Persian restaurant website with story, gallery, and full menu sections — kebabs, khoresh stews, desserts — plus WhatsApp ordering and table reservations.',
+  tags:['HTML','CSS','Menu','Reservations'],url:'https://github.com/reyanfarooq4/little-persia'},
+ {n:'04',kind:'Online Ordering',v:'v5',title:'Fresh Meat Shop',
+  desc:'Online ordering website with interactive product selection, a JavaScript order-placement flow, and toast notifications — a mini e-commerce experience in vanilla JS.',
+  tags:['HTML','CSS','JavaScript','Ordering Flow'],url:'https://github.com/reyanfarooq4/fresh-meat-shop'},
+ {n:'05',kind:'Python CLI',v:'v6',title:'College Automation System',
+  desc:'A ~1,100-line Python command-line system combining student registration, per-student event management, and library book records — no external libraries.',
+  tags:['Python','CLI','Data Structures'],url:'https://github.com/reyanfarooq4/college-automation-system'}
+];
+$('#projectGrid').innerHTML=projects.map((p,i)=>`
+ <article class="card tilt reveal ${i%2?'d1':''}">
+   <div class="card-visual ${p.v}"><span class="kind">${p.kind}</span><span class="num">${p.n}</span></div>
+   <div class="card-body">
+     <h3>${p.title}</h3><p>${p.desc}</p>
+     <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+     <a class="card-link" href="${p.url}" target="_blank" rel="noopener">View on GitHub <span class="arr">↗</span></a>
+   </div>
+ </article>`).join('');
+
+/* marquee */
+const words=['Web Development','Nexora Digital','HTML','CSS','JavaScript','Python','Responsive Design','Srinagar · Kashmir'];
+const seq=words.map(w=>`<span>${w}<i>✦</i></span>`).join('');
+$('#marqueeTrack').innerHTML=seq+seq;
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* scroll progress + back to top */
+const bar=$('#progress'),toTop=$('#toTop');
+addEventListener('scroll',()=>{
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  toTop.classList.toggle('show',h.scrollTop>700);
+},{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+
+/* mobile menu */
+const burger=$('#burger'),menu=$('#mobileMenu');
+burger.onclick=()=>{const open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open)};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A')menu.classList.remove('open')});
+
+/* accent switcher */
+$$('.swatch').forEach(b=>b.onclick=()=>{
+  $$('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const r=document.documentElement.style;
+  r.setProperty('--accent',b.dataset.accent);
+  r.setProperty('--accent2',b.dataset.accent2);
+  r.setProperty('--accent-soft',b.dataset.accent+'24');
+});
+
+/* custom cursor */
+const cursor=$('#cursor');
+if(matchMedia('(pointer:fine)').matches&&!reduced){
+  addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+  document.addEventListener('mouseover',e=>{
+    cursor.classList.toggle('grow',!!e.target.closest('a,button,.card,.skill'));
+  });
+}
+
+/* magnetic buttons + card tilt */
+if(matchMedia('(pointer:fine)').matches&&!reduced){
+  $$('.magnetic').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;
+    });
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  });
+  $$('.tilt').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  });
+}
+
+$('#year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
